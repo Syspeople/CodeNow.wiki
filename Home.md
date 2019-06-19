@@ -90,6 +90,7 @@ NB: Some API's are not fully documented (Publicly anyways). if you miss a method
 
 ### ServiceNow ServerSide API's
 * GlideRecord
+* GlideAggregate
 * GlideSystem (gs)
 * GlideSPScriptable ($sp)
 * GlideUser

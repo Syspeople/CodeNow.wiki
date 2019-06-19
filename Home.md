@@ -35,7 +35,7 @@ This extension aims to provide ServiceNow developers a first class development e
   - [uploadOnSave](#uploadonsave)
   - [addOnOpen](#addonopen)
     - [Snippets](#snippets)
-    - [Contributors](#contributors)
+- [Contributors](#contributors)
 
 
 # Which elements is added?
@@ -283,7 +283,7 @@ default: true
  [Here](/snippets.md) is a list of avaiable snippets.
 
 
-### Contributors
+# Contributors
  [ambsoerensen](https://github.com/ambsoerensen)
 
  [CGraabaek](https://github.com/CGraabaek)

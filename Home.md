@@ -1,41 +1,42 @@
 # CodeNow
 The Visual Code Extension for developing on the ServiceNow platform.
 
-This extension aims to provide ServiceNow developers a first class development experience without depending on instance specific configuration.
+This extension aims to provide ServiceNow developers a first class development experience with no configuration required.
 
-- [CodeNow](#codenow)
-- [Which elements is added?](#which-elements-is-added)
-- [Features](#features)
-- [How to](#how-to)
-- [Additional Extensions](#additional-extensions)
-  - [Supported Records](#supported-records)
-  - [Intellisense](#intellisense)
-    - [ServiceNow ServerSide API's](#servicenow-serverside-apis)
-    - [ServiceNow ClientSide API's](#servicenow-clientside-apis)
-    - [Angular API's / ServicePortal](#angular-apis--serviceportal)
-    - [Additional](#additional)
-  - [Manually Specify Types](#manually-specify-types)
-    - [Angular DI classes](#angular-di-classes)
-    - [Custom Objects created in code.](#custom-objects-created-in-code)
-    - [Custom object mappings](#custom-object-mappings)
-- [Commands](#commands)
-  - [Connect to ServiceNow](#connect-to-servicenow)
-  - [Change Update Set](#change-update-set)
-  - [Create Record](#create-record)
-  - [Create Update Set](#create-update-set)
-  - [Create Update Set and set as Current](#create-update-set-and-set-as-current)
-  - [Add Record to Workspace](#add-record-to-workspace)
-  - [Open Record in platform](#open-record-in-platform)
-  - [Open list in platform](#open-list-in-platform)
-  - [Save](#save)
-  - [Update](#update)
-  - [Clear Instance](#clear-instance)
-  - [Refresh Records](#refresh-records)
-- [Options](#options)
-  - [uploadOnSave](#uploadonsave)
-  - [addOnOpen](#addonopen)
-    - [Snippets](#snippets)
-- [Contributors](#contributors)
+- [CodeNow](#CodeNow)
+- [Which elements is added?](#Which-elements-is-added)
+- [Features](#Features)
+- [Get Started](#Get-Started)
+- [Additional Extensions](#Additional-Extensions)
+  - [Supported Records](#Supported-Records)
+  - [Intellisense](#Intellisense)
+    - [ServiceNow ServerSide API's](#ServiceNow-ServerSide-APIs)
+    - [ServiceNow ClientSide API's](#ServiceNow-ClientSide-APIs)
+    - [Angular API's / ServicePortal](#Angular-APIs--ServicePortal)
+    - [Additional](#Additional)
+  - [Manually Specify Types](#Manually-Specify-Types)
+    - [Angular DI classes](#Angular-DI-classes)
+    - [Custom Objects created in code.](#Custom-Objects-created-in-code)
+    - [Custom object mappings](#Custom-object-mappings)
+- [Commands](#Commands)
+  - [Connect to ServiceNow](#Connect-to-ServiceNow)
+  - [Change Update Set](#Change-Update-Set)
+  - [Create Record](#Create-Record)
+  - [Create Update Set](#Create-Update-Set)
+  - [Create Update Set and set as Current](#Create-Update-Set-and-set-as-Current)
+  - [Add Record to Workspace](#Add-Record-to-Workspace)
+  - [Open Record in platform](#Open-Record-in-platform)
+  - [Open list in platform](#Open-list-in-platform)
+  - [Save](#Save)
+  - [Update](#Update)
+  - [Clear Instance](#Clear-Instance)
+  - [Refresh Records](#Refresh-Records)
+- [Options](#Options)
+  - [uploadOnSave](#uploadOnSave)
+  - [addOnOpen](#addOnOpen)
+  - [timeout](#timeout)
+- [Snippets](#Snippets)
+- [Contributors](#Contributors)
 
 
 # Which elements is added?
@@ -43,7 +44,7 @@ We intend support all "code only" functionality in ServiceNow, these elements ha
 
 Low code elements might get added, but _none_ is planned. 
 
-No code elements will not added to the extension in a way that will allow you to configure them directly from VsCode.
+No code elements will not get added to the extension in a way that will allow you to configure them directly from VsCode.
 
 # Features
 * Work with multiple ServicNow records.
@@ -55,8 +56,14 @@ No code elements will not added to the extension in a way that will allow you to
 * Create Update Set.
 * Set Parent on created update set.
 
-# How to
-Add screenshots and stuff. 
+# Get Started
+_Most commands a accessible through the command palette._
+
+1. Connect to an instance using the command: Connect to ServiceNow.
+
+2. Add or Create a record.
+
+3. Start coding. When your changes are saved they are automatically pushed to the instance.
 
 # Additional Extensions
 Extensions that go very well with this extension
@@ -279,7 +286,12 @@ Enable or disable automatic import on document open. Only applied if newer versi
 
 default: true
 
-### Snippets
+## timeout
+Sets the http client timeout in milliseconds. Useful if stuck on a slow connection. 
+
+default: 3000
+
+# Snippets
  [Here](/snippets.md) is a list of avaiable snippets.
 
 

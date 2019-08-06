@@ -3,40 +3,39 @@ The Visual Code Extension for developing on the ServiceNow platform.
 
 This extension aims to provide ServiceNow developers a first class development experience with no configuration required.
 
-- [CodeNow](#CodeNow)
-- [Which elements is added?](#Which-elements-is-added)
-- [Features](#Features)
-- [Get Started](#Get-Started)
-- [Additional Extensions](#Additional-Extensions)
-  - [Supported Records](#Supported-Records)
-  - [Intellisense](#Intellisense)
-    - [ServiceNow ServerSide API's](#ServiceNow-ServerSide-APIs)
-    - [ServiceNow ClientSide API's](#ServiceNow-ClientSide-APIs)
-    - [Angular API's / ServicePortal](#Angular-APIs--ServicePortal)
-    - [Additional](#Additional)
-  - [Manually Specify Types](#Manually-Specify-Types)
-    - [Angular DI classes](#Angular-DI-classes)
-    - [Custom Objects created in code.](#Custom-Objects-created-in-code)
-    - [Custom object mappings](#Custom-object-mappings)
-- [Commands](#Commands)
-  - [Connect to ServiceNow](#Connect-to-ServiceNow)
-  - [Change Update Set](#Change-Update-Set)
-  - [Create Record](#Create-Record)
-  - [Create Update Set](#Create-Update-Set)
-  - [Create Update Set and set as Current](#Create-Update-Set-and-set-as-Current)
-  - [Add Record to Workspace](#Add-Record-to-Workspace)
-  - [Open Record in platform](#Open-Record-in-platform)
-  - [Open list in platform](#Open-list-in-platform)
-  - [Save](#Save)
-  - [Update](#Update)
-  - [Clear Instance](#Clear-Instance)
-  - [Refresh Records](#Refresh-Records)
-- [Options](#Options)
-  - [uploadOnSave](#uploadOnSave)
-  - [addOnOpen](#addOnOpen)
+- [CodeNow](#codenow)
+- [Which elements is added?](#which-elements-is-added)
+- [Features](#features)
+- [Get Started](#get-started)
+- [Additional Extensions](#additional-extensions)
+  - [Supported Records](#supported-records)
+  - [Intellisense](#intellisense)
+    - [ServiceNow ServerSide API's](#servicenow-serverside-apis)
+    - [ServiceNow ClientSide API's](#servicenow-clientside-apis)
+    - [Angular API's / ServicePortal](#angular-apis--serviceportal)
+    - [Additional](#additional)
+  - [Manually Specify Types](#manually-specify-types)
+    - [Angular DI classes](#angular-di-classes)
+    - [Custom object mappings](#custom-object-mappings)
+- [Commands](#commands)
+  - [Connect to ServiceNow](#connect-to-servicenow)
+  - [Change Update Set](#change-update-set)
+  - [Create Record](#create-record)
+  - [Create Update Set](#create-update-set)
+  - [Create Update Set and set as Current](#create-update-set-and-set-as-current)
+  - [Add Record to Workspace](#add-record-to-workspace)
+  - [Open Record in platform](#open-record-in-platform)
+  - [Open list in platform](#open-list-in-platform)
+  - [Save](#save)
+  - [Update](#update)
+  - [Clear Instance](#clear-instance)
+  - [Refresh Records](#refresh-records)
+- [Options](#options)
+  - [uploadOnSave](#uploadonsave)
+  - [addOnOpen](#addonopen)
   - [timeout](#timeout)
-- [Snippets](#Snippets)
-- [Contributors](#Contributors)
+- [Snippets](#snippets)
+- [Contributors](#contributors)
 
 
 # Which elements is added?
@@ -54,7 +53,6 @@ No code elements will not get added to the extension in a way that will allow yo
 * Intellisense for ServiceNow and Angular API's.
 * Change update Set.
 * Create Update Set.
-* Set Parent on created update set.
 
 # Get Started
 _Most commands a accessible through the command palette._
@@ -88,6 +86,8 @@ Records types currently supported.
 * UI Scripts.
 * UI Page.
 * Validation Scripts.
+* UI Macroes
+* Angular Templates
 
 
 ## Intellisense
@@ -157,6 +157,7 @@ use jsdoc notation to specify a type to make it available in scope.
 /**
  * @param {$Scope} $scope 
  * @param {$Http} $http 
+ * @this {Controller}
  */
 function ($scope, $http)
 {
@@ -164,47 +165,29 @@ function ($scope, $http)
 }
 ```
 
-### Custom Objects created in code.
-Use JsDoc notation to autocomplete on custom object mappings declared and used in code. 
-```javascript
-/**
- * @type {SpModalOptions}
- */
-var opt = {
-    widget: "widget-form", widgetInput: {}
-};
-
-spModal.open(opt).then(function (res)
-{
-    console.log("modal end");
-});
-```
-
-
 ### Custom object mappings
 You can use JsDoc to provide intellisense for custom objects mappings created by yourself or others. see param:arrVariables
 
 ```javascript
 /**
-	 * 
-	 * @param {Array<{value:string,display_value:string}>} arrVariables 
-	 * @param {String} stringVarName 
-	 */
-	function getReqVarValue(arrVariables, stringVarName)
-	{
-		for (var index in arrVariables)
-		{
-			var variable = arrVariables[index];
-			if (variable.name === stringVarName)
-			{
-				return {
-					value: variable.value,
-					displayValue: variable.display_value
-				}
-			}
-		}
-	}
-
+* 
+* @param {Array<{value:string,display_value:string}>} arrVariables 
+* @param {String} stringVarName 
+*/
+function getReqVarValue(arrVariables, stringVarName)
+{
+    for (var index in arrVariables)
+    {
+        var variable = arrVariables[index];
+        if (variable.name === stringVarName)
+        {
+            return {
+                value: variable.value,
+                displayValue: variable.display_value
+            }
+        }
+    }
+}
 ```
 
 # Commands
@@ -218,7 +201,7 @@ Password: password for the user.
 
 if the workspace is already associated with a ServiceNow instance only the password is required.
 
-**NB: only Basic auth is supported**
+**NB: only Basic auth is currently supported**
 
 
 ## Change Update Set
@@ -289,7 +272,7 @@ default: true
 ## timeout
 Sets the http client timeout in milliseconds. Useful if stuck on a slow connection. 
 
-default: 3000
+default: 10000
 
 # Snippets
  [Here](/snippets.md) is a list of avaiable snippets.

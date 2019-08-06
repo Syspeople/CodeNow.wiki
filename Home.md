@@ -17,6 +17,7 @@ This extension aims to provide ServiceNow developers a first class development e
   - [Manually Specify Types](#manually-specify-types)
     - [Angular DI classes](#angular-di-classes)
     - [Custom object mappings](#custom-object-mappings)
+- [CodeSearch](#codesearch)
 - [Commands](#commands)
   - [Connect to ServiceNow](#connect-to-servicenow)
   - [Change Update Set](#change-update-set)
@@ -46,13 +47,14 @@ Low code elements might get added, but _none_ is planned.
 No code elements will not get added to the extension in a way that will allow you to configure them directly from VsCode.
 
 # Features
-* Work with multiple ServicNow records.
+* Work with multiple ServicNow record types.
 * Create new ServiceNow Records.
 * Automatically saves to your instance.
 * Automatically updates from your instance.
 * Intellisense for ServiceNow and Angular API's.
 * Change update Set.
 * Create Update Set.
+* Access CodeSearch straight from Vs Code.
 
 # Get Started
 _Most commands a accessible through the command palette._
@@ -88,7 +90,6 @@ Records types currently supported.
 * Validation Scripts.
 * UI Macroes
 * Angular Templates
-
 
 ## Intellisense
 Currently there is intellisense for the following API's.
@@ -189,6 +190,13 @@ function getReqVarValue(arrVariables, stringVarName)
     }
 }
 ```
+
+# CodeSearch
+CodeSearch is available form the left side navigation bar. The search performs a platform wide search accross all scopes. 
+
+Found records can either be opened in the web ui og imported into CodeNow if they are supported. 
+
+![codesearch](\images/codesearch.png)
 
 # Commands
 

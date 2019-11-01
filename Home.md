@@ -21,6 +21,7 @@ This extension aims to provide ServiceNow developers a first class development e
 - [Commands](#commands)
   - [Connect to ServiceNow](#connect-to-servicenow)
   - [Change Update Set](#change-update-set)
+  - [Change Scope](#change-scope)
   - [Create Record](#create-record)
   - [Create Update Set](#create-update-set)
   - [Create Update Set and set as Current](#create-update-set-and-set-as-current)
@@ -37,6 +38,7 @@ This extension aims to provide ServiceNow developers a first class development e
   - [timeout](#timeout)
 - [Snippets](#snippets)
 - [Contributors](#contributors)
+      - [How to contribute](#how-to-contribute)
 
 
 # Which elements is added?
@@ -94,7 +96,7 @@ Records types currently supported.
 ## Intellisense
 Currently there is intellisense for the following API's.
 
-NB: Some API's are not fully documented (Publicly anyways). if you miss a method or attribute please create an issue.
+NB: Some API's are not fully documented (Publicly anyways). if you miss a method or attribute please create an issue and we will add it.
 
 ### ServiceNow ServerSide API's
 * GlideRecord
@@ -121,6 +123,8 @@ NB: Some API's are not fully documented (Publicly anyways). if you miss a method
   * RESTAPIRequestBody
   * RESTAPIResponse
   * RESTAPIResponseStream
+  * SOAPResponseV2
+  * SOAPMessageV2
 * sn_ws_err
   * ServiceError
   * BadRequestError
@@ -128,6 +132,8 @@ NB: Some API's are not fully documented (Publicly anyways). if you miss a method
   * NotAcceptableError
   * ConflictError
   * UnsuppotedMediaTypeError
+* sn_auth
+  * GlideOAuthClient
   
 ### ServiceNow ClientSide API's
 * GlideAjax
@@ -147,7 +153,6 @@ To avoid collision between Class names and global variables classes in the decla
 eg.: 
 * $q is $Q
 * $http is $Http
-
 
 ## Manually Specify Types
 Occassionally it is required to manually specify a type in order for Vs Code to properly identify class and provide intellisense.
@@ -213,11 +218,16 @@ if the workspace is already associated with a ServiceNow instance only the passw
 
 
 ## Change Update Set
-Choose an active UpdateSet and set it as your working update set. Only in progress and global scoped update sets are currently available.
+Choose an active UpdateSet and set it as your working update set. Only update sets from the currently selected scope is available.
 
 **IMPORTANT** Update set changes do not apply to active sessions. Be sure to validate your update set in your browser if working in the web UI and in VsCode at the same time.
 
 The extension will automatically use the previuosly selected update set. if it has been closed, default is selected. 
+
+## Change Scope
+Choose an available scope. Upon change of scope the update set is changed to the default update set for that particular scope. 
+
+**IMPORTANT** Scope changes do not apply to active sessions. Be sure to validate your scope in your browser if working in the web UI and in VsCode at the same time.
 
 ## Create Record
 Creates a new record and adds it to the workspace. 
@@ -236,9 +246,9 @@ Lets you create a new update set and sets it as the current update set.
 It can be chosen if a parent update set should be added.
 
 ## Add Record to Workspace
-Imports a script include into the workspace for edit.
+Imports a script include into the workspace for edit. You can only select records that is available in your current scope. 
 
-Read only and restricted script includes is not available.
+Record that have the protection policy restricted is not available. If the policy is read only the changes is not saved to the instance. 
 
 ## Open Record in platform
 Right click a record to open it in the platform. 
